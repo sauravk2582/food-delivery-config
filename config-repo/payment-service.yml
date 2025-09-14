@@ -1,0 +1,29 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: payment-service
+  datasource:
+    url: jdbc:postgresql://postgres:5432/paymentdb
+    username: postgres
+    password: Praali123#
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  kafka:
+    consumer:
+      group-id: payment-group
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/
+  instance:
+    prefer-ip-address: true
+jwt:
+  secret: your-256-bit-secret-key-here
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
